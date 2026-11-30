@@ -37,6 +37,10 @@ fun newFieldKey(): Long = nextKey.getAndIncrement()
 class ContactWriter(private val context: Context) {
     private val resolver get() = context.contentResolver
 
+    /** The exception from the last failed save, so dev builds can show it on screen. */
+    var lastError: String? = null
+        private set
+
     /** The contact as the editor needs it, with every row's id; null if it's gone. */
     suspend fun load(contactId: Long): EditableContact? = withContext(Dispatchers.IO) {
         val (nameRawId, photoUri) = resolver.query(
@@ -212,7 +216,10 @@ class ContactWriter(private val context: Context) {
 
             if (ops.isEmpty()) return@withContext edited.contactId
             val results = runCatching { resolver.applyBatch(ContactsContract.AUTHORITY, ops) }
-                .onFailure { Log.e(TAG, "Saving contact failed (account: ${edited.account?.type}/${edited.account?.name})", it) }
+                .onFailure {
+                    lastError = it.toString()
+                    Log.e(TAG, "Saving contact failed (account: ${edited.account?.type}/${edited.account?.name})", it)
+                }
                 .getOrNull()
                 ?: return@withContext null
             if (edited.contactId != null) return@withContext edited.contactId

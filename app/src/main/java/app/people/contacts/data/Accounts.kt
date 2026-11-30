@@ -4,6 +4,7 @@ import android.accounts.AccountManager
 import android.content.ContentProviderOperation
 import android.content.ContentResolver
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.provider.ContactsContract
 import android.provider.ContactsContract.RawContacts
 import android.util.Log
@@ -112,6 +113,24 @@ suspend fun renameOnDeviceAccount(context: Context, account: ContactAccount, new
         )
         true
     }.getOrDefault(false)
+}
+
+/** True in the dev test build, which is debuggable; the release build isn't. Dev-only diagnostics check this. */
+fun Context.isDevBuild(): Boolean = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+
+/**
+ * Dev builds only: what the account lookup sees, so a missing save target can be traced on the
+ * phone. Shows the accounts the system reports, the sync adapters that accept uploads, and the
+ * accounts the editor would offer.
+ */
+suspend fun accountDiagnostics(context: Context, savedOnDevice: List<String>): String = withContext(Dispatchers.IO) {
+    val system = runCatching { AccountManager.get(context).accounts.map { "${it.type}/${it.name}" }.toString() }
+        .getOrElse { "AccountManager failed: $it" }
+    val adapters = ContentResolver.getSyncAdapterTypes()
+        .filter { it.authority == ContactsContract.AUTHORITY }
+        .joinToString { "${it.accountType}(upload=${it.supportsUploading()})" }
+    val offered = writableAccounts(context, savedOnDevice).joinToString { it.label }
+    "System accounts: $system\nContact adapters: $adapters\nOffered: $offered"
 }
 
 /** Deletes an on-device account's contacts. */

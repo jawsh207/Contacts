@@ -81,8 +81,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.people.contacts.R
 import app.people.contacts.data.AccountKeys
 import app.people.contacts.data.ContactAccount
+import app.people.contacts.data.accountDiagnostics
 import app.people.contacts.data.EditableContact
 import app.people.contacts.data.PhotoChange
+import app.people.contacts.data.isDevBuild
 import app.people.contacts.data.writableAccounts
 import app.people.contacts.intents.mergePrefill
 import app.people.contacts.ui.ContactsViewModel
@@ -119,7 +121,11 @@ fun EditContactScreen(
     val labels by viewModel.labels.collectAsStateWithLifecycle()
 
     LaunchedEffect(id) {
-        accounts = writableAccounts(context, AccountKeys.savedNames(viewModel.settings.savedAccounts.first()))
+        val savedOnDevice = AccountKeys.savedNames(viewModel.settings.savedAccounts.first())
+        accounts = writableAccounts(context, savedOnDevice)
+        if (context.isDevBuild() && id == null) {
+            android.widget.Toast.makeText(context, accountDiagnostics(context, savedOnDevice), android.widget.Toast.LENGTH_LONG).show()
+        }
         if (id == null) {
             // New contacts go to the account the last one was saved to, or the phone.
             val last = viewModel.settings.lastAccount()
@@ -185,8 +191,13 @@ fun EditContactScreen(
                             val savedId = viewModel.writer.save(original, toSave, photo)
                             if (savedId != null && original == null && !profile) viewModel.settings.setLastAccount(toSave.account?.name, toSave.account?.type)
                             saving = false
-                            if (savedId != null) onSaved(savedId) else android.widget.Toast
-                                .makeText(context, R.string.save_failed, android.widget.Toast.LENGTH_LONG).show()
+                            if (savedId != null) onSaved(savedId) else {
+                                // Dev builds also show the error that stopped the save.
+                                val detail = if (context.isDevBuild()) "\n${viewModel.writer.lastError}" else ""
+                                android.widget.Toast.makeText(
+                                    context, context.getString(R.string.save_failed) + detail, android.widget.Toast.LENGTH_LONG,
+                                ).show()
+                            }
                         }
                     },
                     modifier = Modifier.padding(end = 8.dp),
