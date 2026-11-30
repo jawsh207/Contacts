@@ -85,11 +85,14 @@ suspend fun allAccounts(context: Context, savedOnDevice: List<String>): List<Con
  * because it isn't a place for contacts. The phone is handled separately.
  */
 private fun syncingAccounts(context: Context): List<Pair<String, String>> {
-    val ownType = context.getString(R.string.account_type)
+    // The birthday account's type is the app id, or with ".dev" in the dev build. Either build
+    // can find the other's account on the phone, so both are left out.
+    val appId = context.packageName.removeSuffix(".dev")
+    val ownTypes = setOf(appId, "$appId.dev")
     val fromManager = runCatching { AccountManager.get(context).accounts.toList() }
         .onFailure { Log.w(TAG, "Could not list accounts from AccountManager", it) }
         .getOrDefault(emptyList())
-        .filter { it.type != ownType }
+        .filter { it.type !in ownTypes }
         .map { it.name to it.type }
     val fromContacts = runCatching {
         context.contentResolver.query(
@@ -97,7 +100,7 @@ private fun syncingAccounts(context: Context): List<Pair<String, String>> {
             "${RawContacts.DELETED} = 0", null, null,
         )?.use { c -> buildList { while (c.moveToNext()) add(c.getString(0).orEmpty() to c.getString(1).orEmpty()) } }
     }.getOrNull().orEmpty()
-    return (fromManager + fromContacts).filter { it.first.isNotEmpty() && it.second.isNotEmpty() && it.second != ownType }.distinct()
+    return (fromManager + fromContacts).filter { it.first.isNotEmpty() && it.second.isNotEmpty() && it.second !in ownTypes }.distinct()
 }
 
 /** Accounts a new contact can be saved to: the phone, on-device accounts and syncing accounts. */

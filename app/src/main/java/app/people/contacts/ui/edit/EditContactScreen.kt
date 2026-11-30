@@ -133,7 +133,8 @@ fun EditContactScreen(
             // New contacts go to the account the last one was saved to, or the phone.
             val last = viewModel.settings.lastAccount()
             // With no saved choice, a synced account beats the phone, which some phones refuse as a default.
-            val account = accounts.firstOrNull { (it.name.orEmpty() to it.type.orEmpty()) == last }
+            // A saved choice of the phone is ignored too: it may have been saved before the phone was refused.
+            val account = accounts.firstOrNull { !it.onDevice && (it.name.orEmpty() to it.type.orEmpty()) == last }
                 ?: accounts.firstOrNull { !it.onDevice } ?: accounts.first()
             blank = if (profile) EditableContact(isProfile = true) else EditableContact(account = account)
             edited = prefill?.copy(account = account) ?: blank
