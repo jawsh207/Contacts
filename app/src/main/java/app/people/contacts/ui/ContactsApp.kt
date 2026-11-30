@@ -98,7 +98,9 @@ enum class Tab(@StringRes val label: Int, val icon: ImageVector, val selectedIco
     Organize(R.string.tab_organize, Icons.Outlined.Book, Icons.Filled.Book),
 }
 
-private val CONTACTS_PERMISSIONS = arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)
+private val CONTACTS_PERMISSIONS = arrayOf(
+    Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS, Manifest.permission.GET_ACCOUNTS,
+)
 
 /**
  * The whole app: asks for contacts access, then shows the screen on top of the back stack.

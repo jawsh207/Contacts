@@ -6,6 +6,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.provider.ContactsContract
 import android.provider.ContactsContract.RawContacts
+import android.util.Log
 import app.people.contacts.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -16,6 +17,8 @@ import kotlinx.coroutines.withContext
  * used, kept so the accounts made in it carry over.
  */
 const val ON_DEVICE_ACCOUNT_TYPE = "com.vayunmathur.contacts.local"
+
+private const val TAG = "Contacts"
 
 /** Where contacts are stored. A null name and type is the phone itself. */
 data class ContactAccount(val name: String?, val type: String?, val label: String) {
@@ -79,7 +82,9 @@ private fun syncingAccounts(context: Context): List<Pair<String, String>> {
     val types = ContentResolver.getSyncAdapterTypes()
         .filter { it.authority == ContactsContract.AUTHORITY && it.supportsUploading() }
         .map { it.accountType }.toSet()
-    return runCatching { AccountManager.get(context).accounts.toList() }.getOrDefault(emptyList())
+    return runCatching { AccountManager.get(context).accounts.toList() }
+        .onFailure { Log.w(TAG, "Could not list accounts; synced accounts won't be offered for new contacts", it) }
+        .getOrDefault(emptyList())
         .filter { it.type in types }.map { it.name to it.type }
 }
 

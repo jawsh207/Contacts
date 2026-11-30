@@ -125,6 +125,7 @@ number to an existing one, open one, or open a .vcf file. These come in through
 | Permission | Why |
 | --- | --- |
 | Contacts (read and write) | The whole app: showing and changing contacts |
+| Accounts | Listing the accounts (such as Google) that new contacts can be saved to |
 | Calendar (read and write) | The optional birthday calendar |
 | Call log and SMS (read) | Only if you turn on calls and texts in Recents |
 

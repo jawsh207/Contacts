@@ -21,9 +21,12 @@ import android.provider.ContactsContract.CommonDataKinds.Website
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Data
 import android.provider.ContactsContract.RawContacts
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicLong
+
+private const val TAG = "Contacts"
 
 private val nextKey = AtomicLong(1)
 
@@ -208,7 +211,9 @@ class ContactWriter(private val context: Context) {
             }
 
             if (ops.isEmpty()) return@withContext edited.contactId
-            val results = runCatching { resolver.applyBatch(ContactsContract.AUTHORITY, ops) }.getOrNull()
+            val results = runCatching { resolver.applyBatch(ContactsContract.AUTHORITY, ops) }
+                .onFailure { Log.e(TAG, "Saving contact failed (account: ${edited.account?.type}/${edited.account?.name})", it) }
+                .getOrNull()
                 ?: return@withContext null
             if (edited.contactId != null) return@withContext edited.contactId
             // New contact: find the contact the new raw contact joined.

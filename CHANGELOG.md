@@ -2,6 +2,10 @@
 
 Each release's notes on the GitHub Releases page come from its section here. Newest first; headings are `## <version name>`, matching line 2 of `version.txt`.
 
+## 2.0.13
+
+- Creating a contact can now choose any of your synced accounts, such as Google, to save it to.
+
 ## 2.0.12
 
 - Search also finds people by company, job title, nickname, notes and address.
