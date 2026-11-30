@@ -1,6 +1,12 @@
 package app.people.contacts.ui.settings
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.widget.Toast
+import app.people.contacts.data.DevLog
+import app.people.contacts.data.isDevBuild
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Cake
 import app.people.contacts.calendar.BirthdayCalendar
 import kotlinx.coroutines.launch
@@ -177,6 +183,22 @@ fun SettingsScreen(viewModel: ContactsViewModel, onBack: () -> Unit) {
                     onClick = { adding = true },
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
+            }
+            // Dev builds only: copies the diagnostics log to the clipboard for a bug report.
+            if (context.isDevBuild()) {
+                item(key = "dev-copy-diagnostics") {
+                    ListRow(
+                        icon = Icons.Outlined.ContentCopy,
+                        title = "Copy diagnostics (dev build)",
+                        shape = segmentShape(0, 1),
+                        onClick = {
+                            val clipboard = context.getSystemService(ClipboardManager::class.java)
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Contacts diagnostics", DevLog.text()))
+                            Toast.makeText(context, "Diagnostics copied", Toast.LENGTH_SHORT).show()
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                }
             }
         }
     }

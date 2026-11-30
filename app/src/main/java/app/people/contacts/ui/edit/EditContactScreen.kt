@@ -81,6 +81,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.people.contacts.R
 import app.people.contacts.data.AccountKeys
 import app.people.contacts.data.ContactAccount
+import app.people.contacts.data.DevLog
 import app.people.contacts.data.accountDiagnostics
 import app.people.contacts.data.EditableContact
 import app.people.contacts.data.PhotoChange
@@ -124,7 +125,9 @@ fun EditContactScreen(
         val savedOnDevice = AccountKeys.savedNames(viewModel.settings.savedAccounts.first())
         accounts = writableAccounts(context, savedOnDevice)
         if (context.isDevBuild() && id == null) {
-            android.widget.Toast.makeText(context, accountDiagnostics(context, savedOnDevice), android.widget.Toast.LENGTH_LONG).show()
+            val report = accountDiagnostics(context, savedOnDevice)
+            DevLog.add("New contact opened\n$report")
+            android.widget.Toast.makeText(context, report, android.widget.Toast.LENGTH_LONG).show()
         }
         if (id == null) {
             // New contacts go to the account the last one was saved to, or the phone.

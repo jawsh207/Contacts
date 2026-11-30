@@ -219,6 +219,9 @@ class ContactWriter(private val context: Context) {
                 .onFailure {
                     lastError = it.toString()
                     Log.e(TAG, "Saving contact failed (account: ${edited.account?.type}/${edited.account?.name})", it)
+                    if (context.isDevBuild()) {
+                        DevLog.add("Save failed to account ${edited.account?.type}/${edited.account?.name}:\n$it")
+                    }
                 }
                 .getOrNull()
                 ?: return@withContext null
