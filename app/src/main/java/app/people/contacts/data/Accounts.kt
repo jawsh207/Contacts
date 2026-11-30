@@ -78,15 +78,27 @@ suspend fun allAccounts(context: Context, savedOnDevice: List<String>): List<Con
     listOf(phone) + found.values.sortedWith(compareBy({ !it.userMade }, { it.label.lowercase() }))
 }
 
-/** Accounts whose contacts sync with a server and accept changes from the phone, as (name, type). */
+/**
+ * Accounts whose contacts sync with a server and accept changes from the phone, as (name, type).
+ * Found two ways: AccountManager, and the accounts that already hold contacts. AccountManager
+ * can leave out accounts this app wasn't given, such as Google on some phones, but the contacts
+ * in them can still be read, so those accounts are listed too.
+ */
 private fun syncingAccounts(context: Context): List<Pair<String, String>> {
     val types = ContentResolver.getSyncAdapterTypes()
         .filter { it.authority == ContactsContract.AUTHORITY && it.supportsUploading() }
         .map { it.accountType }.toSet()
-    return runCatching { AccountManager.get(context).accounts.toList() }
-        .onFailure { Log.w(TAG, "Could not list accounts; synced accounts won't be offered for new contacts", it) }
+    val fromManager = runCatching { AccountManager.get(context).accounts.toList() }
+        .onFailure { Log.w(TAG, "Could not list accounts from AccountManager", it) }
         .getOrDefault(emptyList())
-        .filter { it.type in types }.map { it.name to it.type }
+        .map { it.name to it.type }
+    val fromContacts = runCatching {
+        context.contentResolver.query(
+            RawContacts.CONTENT_URI, arrayOf(RawContacts.ACCOUNT_NAME, RawContacts.ACCOUNT_TYPE),
+            "${RawContacts.DELETED} = 0", null, null,
+        )?.use { c -> buildList { while (c.moveToNext()) add(c.getString(0).orEmpty() to c.getString(1).orEmpty()) } }
+    }.getOrNull().orEmpty()
+    return (fromManager + fromContacts).filter { it.second in types && it.first.isNotEmpty() }.distinct()
 }
 
 /** Accounts a new contact can be saved to: the phone, on-device accounts and syncing accounts. */
