@@ -81,7 +81,7 @@ suspend fun allAccounts(context: Context, savedOnDevice: List<String>): List<Con
 /**
  * Accounts whose contacts sync with a server and accept changes from the phone, as (name, type).
  * Found two ways: AccountManager, and the accounts that already hold contacts. AccountManager
- * can leave out accounts this app wasn't given, such as Google on some phones, but the contacts
+ * can leave out accounts this app wasn't given, which the system doesn't say, but the contacts
  * in them can still be read, so those accounts are listed too.
  */
 private fun syncingAccounts(context: Context): List<Pair<String, String>> {

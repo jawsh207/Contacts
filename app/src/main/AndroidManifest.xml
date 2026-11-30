@@ -3,7 +3,7 @@
 
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
-    <!-- Lists the accounts new contacts can be saved to (Google, etc.). -->
+    <!-- Lists the accounts new contacts can be saved to. -->
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <!-- Only asked for if Recents is set to show calls and texts. -->
     <!-- The "Contact Birthdays" calendar, once turned on in Settings. -->

@@ -4,7 +4,7 @@ Each release's notes on the GitHub Releases page come from its section here. New
 
 ## 2.0.13
 
-- Creating a contact can now choose any of your synced accounts, such as Google, to save it to.
+- Creating a contact can now choose any of your synced accounts to save it to.
 
 ## 2.0.12
 
