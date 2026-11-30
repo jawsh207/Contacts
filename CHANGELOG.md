@@ -2,10 +2,14 @@
 
 Each release's notes on the GitHub Releases page come from its section here. Newest first; headings are `## <version name>`, matching line 2 of `version.txt`.
 
-## 2.0.13
+## 2.0.14
 
 - Creating a contact can now choose any of your synced accounts to save it to.
 - New contacts default to a synced account rather than the phone, which some phones refuse.
+
+## 2.0.13
+
+- Creating a contact can now choose any of your synced accounts, such as Google, to save it to.
 
 ## 2.0.12
 
