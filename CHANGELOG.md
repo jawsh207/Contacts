@@ -5,6 +5,7 @@ Each release's notes on the GitHub Releases page come from its section here. New
 ## 2.0.13
 
 - Creating a contact can now choose any of your synced accounts to save it to.
+- New contacts default to a synced account rather than the phone, which some phones refuse.
 
 ## 2.0.12
 

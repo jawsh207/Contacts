@@ -59,7 +59,8 @@ seconds; only then is it really deleted. If the app closes first, the deletion g
 (added by other apps) are left alone. Fields: name parts and phonetic names, nickname,
 company and title, numbers, emails, addresses, dates, websites, relationships, internet call
 and chat addresses, notes, labels and a photo. New contacts go to the account you saved to
-last.
+last, or else to your first synced account. When you have more than one account, you can pick
+where a new contact goes.
 
 **Photos.** A picked photo opens in the cropper: pinch and drag under a round frame. The
 chosen square is shrunk to 720×720 and saved as the contact's photo; the provider makes the
