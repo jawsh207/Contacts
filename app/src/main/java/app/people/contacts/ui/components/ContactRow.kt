@@ -1,5 +1,6 @@
 package app.people.contacts.ui.components
 
+import app.people.contacts.ui.theme.searchBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -100,7 +101,7 @@ fun SearchPill(onClick: () -> Unit, modifier: Modifier = Modifier, trailing: (@C
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        color = MaterialTheme.colorScheme.searchBar,
         modifier = modifier.fillMaxWidth().height(56.dp),
     ) {
         Row(Modifier.fillMaxSize().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {

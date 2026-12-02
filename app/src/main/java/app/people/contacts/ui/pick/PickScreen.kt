@@ -1,5 +1,6 @@
 package app.people.contacts.ui.pick
 
+import app.people.contacts.ui.theme.searchBar
 import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
@@ -88,7 +89,7 @@ fun PickScreen(viewModel: ContactsViewModel, kind: PickKind, onPicked: (Uri) -> 
             item(key = "top") {
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    color = MaterialTheme.colorScheme.searchBar,
                     modifier = Modifier.statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp).fillMaxWidth().height(56.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

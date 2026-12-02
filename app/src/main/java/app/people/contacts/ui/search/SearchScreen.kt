@@ -1,5 +1,6 @@
 package app.people.contacts.ui.search
 
+import app.people.contacts.ui.theme.searchBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -100,7 +101,7 @@ fun SearchScreen(viewModel: ContactsViewModel, onBack: () -> Unit, onOpenContact
 
 @Composable
 private fun SearchField(query: String, onQueryChange: (String) -> Unit, onBack: () -> Unit, modifier: Modifier) {
-    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHighest, modifier = modifier.fillMaxWidth().height(56.dp)) {
+    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.searchBar, modifier = modifier.fillMaxWidth().height(56.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp)) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back))
