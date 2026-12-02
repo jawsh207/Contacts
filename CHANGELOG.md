@@ -2,6 +2,11 @@
 
 Each release's notes on the GitHub Releases page come from its section here. Newest first; headings are `## <version name>`, matching line 2 of `version.txt`.
 
+## 2.0.15
+
+- Colours now match your phone's Settings app: pages are a shade deeper, so cards stand out from them.
+- Search bars are white in light mode, like the one in Settings. Dark mode keeps its search bar as before.
+
 ## 2.0.14
 
 - Creating a contact can now choose any of your synced accounts to save it to.
