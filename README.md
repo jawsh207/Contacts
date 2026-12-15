@@ -8,6 +8,16 @@ Written from scratch, it replaced the earlier Contacts app (a fork of
 vayun-mathur/Modern-Apps) from version 2.0.0, with the same app id (`app.people.contacts`) and
 signing keys, so it installed over that app as an update.
 
+## Screenshots
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Contacts with favorites and A–Z groups"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Highlights with favorites and upcoming birthdays"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="A contact">
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Editing a contact"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Search"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="Organize: labels, fixes, import and export">
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200" alt="Merge duplicates"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="200" alt="Contacts in dark theme">
+
+Taken on an emulator by the Screenshots workflow (`.github/workflows/screenshots.yml`).
+
 ## Building
 
 GitHub Actions builds two kinds of APK, each signed with its own key:
