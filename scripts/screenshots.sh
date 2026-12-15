@@ -195,6 +195,7 @@ fi
 
 adb shell cmd uimode night yes
 sleep 3
+adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null
 sleep 3
 tap Contacts && sleep 3
