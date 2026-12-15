@@ -121,6 +121,7 @@ number to an existing one, open one, or open a .vcf file. These come in through
 | Opening other apps (call, text, map…) | `util/Intents.kt` |
 | Everything the screens show, in one place | `ui/ContactsViewModel.kt` |
 | Publishing on Zapstore, by hand from the Actions tab: the store listing, the publish and claim workflows, and the one file they add to Zapstore's publishing tool | `zapstore.yaml`, `.github/workflows/zapstore-publish.yml`, `.github/workflows/zapstore-claim.yml`, `.github/zapstore/ci_proof_signer.go` |
+| Store screenshots, taken by hand from the Actions tab: builds the app, walks through its screens on an emulator with made-up contacts and pushes the pictures to the `screenshots` branch; the chosen ones are kept for the README and the Zapstore listing | `.github/workflows/screenshots.yml`, `scripts/screenshots.sh`, `fastlane/metadata/android/en-US/images/phoneScreenshots/` |
 
 ## Permissions
 
