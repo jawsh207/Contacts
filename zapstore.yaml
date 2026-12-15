@@ -1,0 +1,23 @@
+# The Zapstore listing (zapstore.dev). New releases come from this repository's GitHub releases:
+# Zapstore reads each release's notes and its signed contacts-release.apk. The icon and name come
+# from the APK. See README › Zapstore.
+repository: https://github.com/jawsh207/Contacts
+release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+match: '^contacts-release\.apk$'
+
+summary: A contacts app in Material 3 Expressive, for the contacts already on your phone
+description: |
+  A contacts app for Android 12 and up, in your wallpaper's colours. It works on Android's own
+  contacts store, so every account's contacts show up and every change shows everywhere.
+
+  - **Contacts** in A–Z groups with a quick-scroll strip, favorites and your own card.
+  - **Highlights**: favorites, birthdays in the next 30 days and recent contacts.
+  - **Search** by name, number, email, company, nickname, notes or address.
+  - **Editing** of every field, with a photo cropper; only what you changed is saved.
+  - **Merge duplicates**, **Fix contacts** (empty ones, numbers saved twice, missing country
+    codes) and **labels** you can text or email at once.
+  - **Import and export** .vcf files, and a QR code of your own card.
+  - An optional **birthday calendar**, and deleting with Undo.
+license: Apache-2.0
+website: https://github.com/jawsh207/Contacts
+tags: [contacts, address-book, vcard, material-you]
