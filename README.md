@@ -1,6 +1,6 @@
 # Contacts
 
-A contacts app for Android, built with Jetpack Compose and Material 3 Expressive, styled after
+A contacts app for Android 16 and up, built with Jetpack Compose and Material 3 Expressive, styled after
 Google Contacts: wallpaper colours, Google Sans Flex, grouped cards and expressive shapes. It
 shares its look with the [Dialtone](https://github.com/jawsh207/dialtone) phone app.
 
