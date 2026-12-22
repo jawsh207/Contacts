@@ -2,6 +2,10 @@
 
 Each release's notes on the GitHub Releases page come from its section here. Newest first; headings are `## <version name>`, matching line 2 of `version.txt`.
 
+## 2.0.16
+
+- Contacts now needs Android 16 or later. On older versions, the one you have keeps working but gets no more updates.
+
 ## 2.0.15
 
 - Colours now match your phone's Settings app: pages are a shade deeper, so cards stand out from them.
