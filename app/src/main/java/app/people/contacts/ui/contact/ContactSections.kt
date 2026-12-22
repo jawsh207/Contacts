@@ -3,8 +3,6 @@ package app.people.contacts.ui.contact
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.os.Build
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -216,11 +214,8 @@ private fun LabelChips(labels: List<String>) {
     }
 }
 
-/** Long-press copies a value. Android 13+ shows its own confirmation; older versions get a toast. */
+/** Long-press copies a value. Android shows its own confirmation. */
 private fun copy(context: Context, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
     clipboard.setPrimaryClip(ClipData.newPlainText(null, text))
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-        Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
-    }
 }

@@ -14,7 +14,7 @@ android {
     defaultConfig {
         // The same id and keys as the Contacts app this one replaces, so it installs as an update.
         applicationId = "app.people.contacts"
-        minSdk = 31 // Wallpaper colours
+        minSdk = 36 // Android 16 and up
         targetSdk = 36
         versionCode = versionLines[0].toInt()
         versionName = versionLines[1]
